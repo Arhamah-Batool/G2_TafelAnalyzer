@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "app.html",
+    "href": "app.html",
+    "title": "The App",
+    "section": "",
+    "text": "Open the app (no installation needed): https://YOUR-APP-NAME.streamlit.app\n\nChoose the built-in sample curve or upload a CSV with columns e_v (V) and i_a (A).\nEnter the electrode area and choose the material and reference electrode.\nUse Auto-fit or set the anodic and cathodic windows by hand.\nRead the seven outputs in the tabs: Tafel plot, fit results, corrosion rate, Stern–Geary, uncertainty, weight loss, decisions (service life, inhibitor efficiency, download).\n\nThe user manual (PDF) is submitted with the project."
+  },
+  {
+    "objectID": "team.html",
+    "href": "team.html",
+    "title": "Team",
+    "section": "",
+    "text": "Student\nResponsibility\n\n\n\n\nA – name, reg. no.\nData cleaning and Tafel fitting\n\n\nB – name, reg. no.\nStern–Geary, weight loss, validation\n\n\nC – name, reg. no.\nStreamlit app\n\n\nD – name, reg. no.\nWebsite, report, user manual, README\n\n\n\nSupervisor: instructor name. Course: MME-429(L) Materials Engineering Lab-VI, PIEAS."
+  },
+  {
+    "objectID": "method.html",
+    "href": "method.html",
+    "title": "Method",
+    "section": "",
+    "text": "Data: raw potential–current files (e_v, i_a) are never edited; the notebook cleans and writes data/clean/.\nCurrent density and plot: i / area × 10⁶ → µA/cm²; plot E against log₁₀|i|.\nEcorr: zero-current crossing (linear interpolation); fallback = point of minimum |i|.\nFit: least-squares line on each branch. Auto-fit scans windows (inner 30–100 mV, outer up to 250 mV from Ecorr) and keeps the straightest (highest R²) that spans at least one decade of current.\nicorr: intersection of the two lines, \\(i_{corr}=10^{(k_c-k_a)/(\\beta_a-\\beta_c)}\\).\nHand check: one fit is repeated in Excel with SLOPE/INTERCEPT/RSQ (same as LINEST), file data/clean/linest_check_R01.xlsx.\nCross-checks: Stern–Geary, weight loss, and an independent Butler–Volmer non-linear fit (scipy).\nUncertainty: the fit is repeated over 7 × 7 window combinations (keeping those that span at least 0.8 decade); icorr is reported as min–max.\n\nba, ka = np.polyfit(an.logi, an.e_v, 1)\nbc, kc = np.polyfit(ca.logi, ca.e_v, 1)\nicorr = 10**((kc - ka) / (ba - bc))   # µA/cm²"
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "Note\n\n\n\nThese figures were produced from the data in data/raw/. If the source column says SYNTHETIC placeholder, they are demonstration values, not measurements.\n\n\n\n\n\nBlank (R01) vs inhibited (R04) Tafel plots.\n\n\n\n\n\nCorrosion rate by three methods (Tafel, Stern–Geary, weight loss).\n\n\nThe full table is in data/clean/results.csv; the notebook notebooks/analysis.ipynb reproduces every number."
+  },
+  {
+    "objectID": "theory.html",
+    "href": "theory.html",
+    "title": "Theory",
+    "section": "",
+    "text": "Far from Ecorr (about 50–250 mV) one reaction dominates and\n\\[\\eta = a + b\\,\\log_{10} i\\]\nso E is linear in log|i|. Extrapolating the anodic and cathodic lines to their intersection gives \\(E_{corr}\\) and \\(i_{corr}\\)."
+  },
+  {
+    "objectID": "theory.html#tafel-equation",
+    "href": "theory.html#tafel-equation",
+    "title": "Theory",
+    "section": "",
+    "text": "Far from Ecorr (about 50–250 mV) one reaction dominates and\n\\[\\eta = a + b\\,\\log_{10} i\\]\nso E is linear in log|i|. Extrapolating the anodic and cathodic lines to their intersection gives \\(E_{corr}\\) and \\(i_{corr}\\)."
+  },
+  {
+    "objectID": "theory.html#corrosion-rate-astm-g102",
+    "href": "theory.html#corrosion-rate-astm-g102",
+    "title": "Theory",
+    "section": "Corrosion rate (ASTM G102)",
+    "text": "Corrosion rate (ASTM G102)\n\\[CR\\,(\\mathrm{mm/y}) = 3.27\\times10^{-3}\\,\\frac{i_{corr}\\,EW}{\\rho},\\qquad CR\\,(\\mathrm{mpy}) = 0.1288\\,\\frac{i_{corr}\\,EW}{\\rho}\\] with \\(i_{corr}\\) in µA/cm², \\(\\rho\\) in g/cm³."
+  },
+  {
+    "objectID": "theory.html#sterngeary-astm-g59",
+    "href": "theory.html#sterngeary-astm-g59",
+    "title": "Theory",
+    "section": "Stern–Geary (ASTM G59)",
+    "text": "Stern–Geary (ASTM G59)\n\\[i_{corr} = \\frac{B}{R_p},\\qquad B = \\frac{\\beta_a\\beta_c}{2.303\\,(\\beta_a+\\beta_c)}\\] \\(R_p\\) is the slope \\(dE/di\\) within ±10 mV of \\(E_{corr}\\)."
+  },
+  {
+    "objectID": "theory.html#weight-loss-astm-g1",
+    "href": "theory.html#weight-loss-astm-g1",
+    "title": "Theory",
+    "section": "Weight loss (ASTM G1)",
+    "text": "Weight loss (ASTM G1)\n\\[CR\\,(\\mathrm{mm/y}) = \\frac{8.76\\times10^{4}\\,W}{A\\,T\\,\\rho}\\] W in g, A in cm², T in h.\n\n\n\nMaterial\nEW (g/equiv)\nρ (g/cm³)\n\n\n\n\nFe / mild steel\n27.92\n7.87\n\n\nCu\n31.77\n8.96\n\n\nAl\n8.99\n2.70\n\n\nZn\n32.69\n7.13\n\n\n304 SS (check against ASTM G102)\n≈ 25.1\n≈ 7.94"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Corrosion Rate Analyzer – Tafel Extrapolation",
+    "section": "",
+    "text": "Corrosion costs economies several percent of GDP every year. Knowing how fast a metal corrodes is the first step in deciding if it is the right material, how thick the corrosion allowance must be, and whether an inhibitor pays off.\nOur free web app takes a raw potentiodynamic polarization curve and returns:\n\nthe Tafel slopes βa, βc, the corrosion potential Ecorr and corrosion current density icorr,\nthe corrosion rate in mm/y and mpy with a Fontana resistance rating,\na cross-check with Stern–Geary (ASTM G59) and weight loss (ASTM G1),\nan uncertainty range from repeated fits over several windows,\nservice life from a corrosion allowance and inhibitor efficiency from blank vs inhibited curves.\n\n\n\n\n\n\n\nImportantLinks (replace with the final URLs before submission)\n\n\n\n\nWeb app: https://YOUR-APP-NAME.streamlit.app\nRepository: https://github.com/YOUR-GITHUB-USERNAME/G2_TafelAnalyzer\n\n\n\n\n\n\n\n\n\nWarningLimitations\n\n\n\nValid only for activation-controlled, uniform corrosion with a linear Tafel region of at least one decade. Not reliable with diffusion control, IR drop or pitting.\n\n\n\n\n\nTafel plot produced by the app for run R01 (blank)."
+  }
+]

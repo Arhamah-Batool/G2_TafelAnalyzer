@@ -1,4 +1,0 @@
-test_id,material,area_cm2,time_h,mass_initial_g,mass_final_g,density_g_cm3,source
-W01,Fe / mild steel,10.0,720,20.3297,20.21,7.87,SYNTHETIC placeholder (generate_placeholder_data.py); replace with Experiment 10 data
-W02,Fe / mild steel,10.2,720,21.49,21.3765,7.87,SYNTHETIC placeholder (generate_placeholder_data.py); replace with Experiment 10 data
-W03,Fe / mild steel,9.8,720,22.4932,22.3677,7.87,SYNTHETIC placeholder (generate_placeholder_data.py); replace with Experiment 10 data
