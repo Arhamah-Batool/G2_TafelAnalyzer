@@ -1,0 +1,27 @@
+---
+title: "Corrosion Rate Analyzer – Tafel Extrapolation"
+subtitle: "MME-429(L) Materials Engineering Lab-VI · Open-Ended Lab, Group 2"
+---
+
+Corrosion costs economies several percent of GDP every year. Knowing **how fast** a metal corrodes is the first step in deciding if it is the right material, how thick the corrosion allowance must be, and whether an inhibitor pays off.
+
+Our free web app takes a raw potentiodynamic polarization curve and returns:
+
+* the Tafel slopes **βa**, **βc**, the corrosion potential **Ecorr** and corrosion current density **icorr**,
+* the corrosion rate in **mm/y** and **mpy** with a Fontana resistance rating,
+* a cross-check with **Stern–Geary** (ASTM G59) and **weight loss** (ASTM G1),
+* an **uncertainty range** from repeated fits over several windows,
+* **service life** from a corrosion allowance and **inhibitor efficiency** from blank vs inhibited curves.
+
+::: {.callout-important}
+## Links (replace with the final URLs before submission)
+* **Web app:** https://YOUR-APP-NAME.streamlit.app
+* **Repository:** https://github.com/YOUR-GITHUB-USERNAME/G2_TafelAnalyzer
+:::
+
+::: {.callout-warning}
+## Limitations
+Valid only for activation-controlled, uniform corrosion with a linear Tafel region of at least one decade. Not reliable with diffusion control, IR drop or pitting.
+:::
+
+![Tafel plot produced by the app for run R01 (blank).](img/tafel_R01.png){width=70%}

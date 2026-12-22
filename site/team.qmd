@@ -1,0 +1,12 @@
+---
+title: "Team"
+---
+
+| Student | Responsibility |
+|---|---|
+| A – *name, reg. no.* | Data cleaning and Tafel fitting |
+| B – *name, reg. no.* | Stern–Geary, weight loss, validation |
+| C – *name, reg. no.* | Streamlit app |
+| D – *name, reg. no.* | Website, report, user manual, README |
+
+Supervisor: *instructor name*. Course: MME-429(L) Materials Engineering Lab-VI, PIEAS.

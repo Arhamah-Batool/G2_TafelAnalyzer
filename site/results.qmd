@@ -1,0 +1,13 @@
+---
+title: "Results"
+---
+
+::: {.callout-note}
+These figures were produced from the data in `data/raw/`. If the source column says *SYNTHETIC placeholder*, they are demonstration values, not measurements.
+:::
+
+![Blank (R01) vs inhibited (R04) Tafel plots.](img/tafel_blank_vs_inhibited.png)
+
+![Corrosion rate by three methods (Tafel, Stern–Geary, weight loss).](img/three_methods.png)
+
+The full table is in `data/clean/results.csv`; the notebook `notebooks/analysis.ipynb` reproduces every number.

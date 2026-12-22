@@ -1,0 +1,12 @@
+---
+title: "The App"
+---
+
+Open the app (no installation needed): **https://YOUR-APP-NAME.streamlit.app**
+
+1. Choose the built-in sample curve or upload a CSV with columns `e_v` (V) and `i_a` (A).
+2. Enter the electrode area and choose the material and reference electrode.
+3. Use *Auto-fit* or set the anodic and cathodic windows by hand.
+4. Read the seven outputs in the tabs: Tafel plot, fit results, corrosion rate, Stern–Geary, uncertainty, weight loss, decisions (service life, inhibitor efficiency, download).
+
+The user manual (PDF) is submitted with the project.
