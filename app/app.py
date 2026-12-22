@@ -74,10 +74,7 @@ def fmt(x, d=3):
 st.title("Corrosion Rate Analyzer - Tafel extrapolation")
 st.caption("MME-429(L) Materials Engineering Lab-VI, Open-Ended Lab (Experiment 12), Group 2. "
            "Raw polarization data -> Tafel parameters -> corrosion rate and service life, cross-checked by Stern-Geary and weight loss.")
-st.error("**LIMITATIONS (always apply):** This analysis is valid only for **activation-controlled, uniform corrosion** with a "
-         "**linear Tafel region** of at least one decade of current. It is **not reliable** with diffusion (mass-transport) control, "
-         "uncompensated IR drop, pitting or passivation, a noisy or very short scan, or when the metal surface changes during the scan. "
-         "Results are for teaching and screening, not for design sign-off.", icon="🚫")
+
 
 # ------------------------------------------------------------------ sidebar inputs
 sb = st.sidebar
